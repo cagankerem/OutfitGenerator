@@ -1,0 +1,28 @@
+# See http://github.com/nascht/.gitignore
+# For more information about gitignore
+
+# Node
+/node_modules/
+/package-lock.json
+/.pnp
+.pnp.js
+
+# Testing
+/coverage/
+
+# Runtime data
+/.DS_Store
+
+# Production
+/build/
+
+# Misc
+.env.local
+.env.*.local
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+next-feed.json
+
+# Prisma
+.prisma/
