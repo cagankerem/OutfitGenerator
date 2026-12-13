@@ -1,28 +1,62 @@
-# See http://github.com/nascht/.gitignore
-# For more information about gitignore
-
 # Node
-/node_modules/
-/package-lock.json
+node_modules/
 /.pnp
 .pnp.js
+
+# Expo and Metro
+.expo/
+/dist/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+
+# Generated native projects
+/android/
+/ios/
+.kotlin/
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+credentials.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*-firebase-adminsdk-*.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+.sentryclirc
+sentry.properties
+supabase/.temp/
+supabase/.branches/
 
 # Testing
 /coverage/
 
-# Runtime data
-/.DS_Store
+# Local machine and agent files
+.DS_Store
+.claude/settings.local.json
+.codex/
+.agents/
+.idea/
 
 # Production
 /build/
 
 # Misc
-.env.local
-.env.*.local
 npm-debug.log
 yarn-error.log
 yarn-debug.log
-next-feed.json
 
-# Prisma
-.prisma/
+# Agent and planning documents stay on this machine only
+*.md
+!README.md
+!CHANGELOG.md
+docs/
+important notes for application.txt

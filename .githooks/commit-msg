@@ -1,0 +1,3 @@
+#!/bin/sh
+# Conventional Commits check (decision 109). Enabled by `npm install` via the prepare script.
+npx --no-install commitlint --edit "$1"

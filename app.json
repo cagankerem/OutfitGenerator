@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Wearther",
+    "slug": "wearther",
+    "version": "0.1.0",
+    "scheme": "wearther",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "icon": "./assets/icon/icon.png",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon/adaptive-icon.png",
+        "monochromeImage": "./assets/icon/adaptive-icon.png",
+        "backgroundColor": "#002046"
+      }
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
