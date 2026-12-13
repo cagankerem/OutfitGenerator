@@ -1,39 +1,27 @@
-import { DefaultTheme, type Theme } from 'expo-router';
-import { Uniwind } from 'uniwind';
+import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
+import { useCSSVariable, useUniwind } from 'uniwind';
 
-// Keep React Native Reusables and the native stack on the same CSS values.
-function color(name: string) {
-  const value = Uniwind.getCSSVariable(`--color-${name}`);
-  if (typeof value !== 'string') {
-    throw new Error(`Missing color variable --color-${name}`);
-  }
-  return value;
+export function useNavigationTheme(): Theme {
+  const { theme } = useUniwind();
+  const base = theme === 'dark' ? DarkTheme : DefaultTheme;
+  const [background, border, card, notification, primary, text] = useCSSVariable([
+    '--color-background',
+    '--color-border',
+    '--color-card',
+    '--color-destructive',
+    '--color-primary',
+    '--color-foreground',
+  ]);
+
+  return {
+    ...base,
+    colors: {
+      background: String(background ?? base.colors.background),
+      border: String(border ?? base.colors.border),
+      card: String(card ?? base.colors.card),
+      notification: String(notification ?? base.colors.notification),
+      primary: String(primary ?? base.colors.primary),
+      text: String(text ?? base.colors.text),
+    },
+  };
 }
-
-export const THEME = {
-  background: color('background'),
-  foreground: color('foreground'),
-  card: color('card'),
-  popover: color('popover'),
-  primary: color('primary'),
-  secondary: color('secondary'),
-  muted: color('muted'),
-  accent: color('accent'),
-  destructive: color('destructive'),
-  border: color('border'),
-  input: color('input'),
-  ring: color('ring'),
-  radius: Uniwind.getCSSVariable('--radius'),
-};
-
-export const NAV_THEME: Theme = {
-  ...DefaultTheme,
-  colors: {
-    background: THEME.background,
-    border: THEME.border,
-    card: THEME.card,
-    notification: THEME.destructive,
-    primary: THEME.primary,
-    text: THEME.foreground,
-  },
-};

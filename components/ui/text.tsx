@@ -6,11 +6,13 @@ import { Text as RNText } from 'react-native';
 
 import { cn } from '@/lib/utils';
 
-const textVariants = cva('text-foreground text-base', {
+const textVariants = cva('text-foreground', {
   variants: {
     variant: {
-      default: '',
-      h1: 'text-center text-4xl font-bold tracking-tight',
+      default: 'type-body',
+      title: 'type-title',
+      button: 'type-button',
+      h1: 'type-brand text-center',
     },
   },
 });

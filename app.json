@@ -5,6 +5,7 @@
     "version": "0.1.0",
     "scheme": "wearther",
     "platforms": ["ios", "android"],
+    "userInterfaceStyle": "automatic",
     "orientation": "portrait",
     "icon": "./assets/icon/icon.png",
     "ios": {
@@ -17,7 +18,17 @@
         "backgroundColor": "#002046"
       }
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false,
+          "supportedLocales": ["en", "tr"]
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
     }
