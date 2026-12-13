@@ -21,6 +21,9 @@ updates:
       - dependency-name: '@react-native/*'
       - dependency-name: '@expo/*'
       - dependency-name: jest-expo
+      # Keep the root compiler compatible with Expo and typescript-eslint.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
